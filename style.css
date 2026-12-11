@@ -1,6 +1,6 @@
 /* DEFAULT: LIGHT MODE */
 :root {
-    --bg-color: #fcf4f6; /* Soft blush base */
+    --bg-color: #fcf4f6; 
     --glass-bg: rgba(255, 255, 255, 0.75); 
     --glass-border: rgba(255, 255, 255, 0.9);
     --text-main: #4a3341;
@@ -29,6 +29,7 @@ body.dark-mode {
     padding: 0;
     box-sizing: border-box;
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    overflow-wrap: break-word; /* Prevents long text from breaking grid layouts */
 }
 
 body {
@@ -40,7 +41,7 @@ body {
     position: relative;
 }
 
-/* --- COZY FLOATING FLOWERS BACKGROUND --- */
+/* --- BACKGROUND FLOWERS --- */
 body::before {
     content: "✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀";
     position: fixed;
@@ -57,7 +58,6 @@ body::before {
     word-wrap: break-word;
 }
 
-/* Floating Flower Animation */
 .floating-flower {
     position: fixed;
     z-index: -1;
@@ -90,7 +90,6 @@ h1, h2, h3, h4 {
     color: var(--accent-pink);
 }
 
-/* Flower Decor for Headers */
 .flower-decor {
     color: var(--accent-pink);
     font-size: 1.2rem;
@@ -98,17 +97,17 @@ h1, h2, h3, h4 {
     vertical-align: middle;
 }
 
-/* Glassmorphism Utility Class */
+/* --- GLASSMORPHISM PANELS --- */
 .glass-panel {
     background: var(--glass-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow);
-    border-radius: 30px 8px 30px 8px; /* Elegant petal shape */
+    border-radius: 30px 8px 30px 8px; 
 }
 
-/* Navbar */
+/* --- NAVBAR --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -216,7 +215,7 @@ body.dark-mode .theme-toggle {
     transform: scale(1.1) rotate(15deg);
 }
 
-/* Hero */
+/* --- HERO SECTION --- */
 .hero {
     text-align: center;
     padding: 6rem 2rem;
@@ -339,7 +338,7 @@ body.dark-mode .hero h1 {
     transform: translateY(-3px);
 }
 
-/* Sections */
+/* --- SECTIONS --- */
 .section {
     padding: 6rem 5%;
     max-width: 1400px;
@@ -360,23 +359,22 @@ body.dark-mode .section h2 {
     text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
 }
 
+/* FIX: Centering subtitle without breaking layout */
 .section-subtitle {
     text-align: center;
     color: var(--text-main);
-    margin-bottom: 4rem;
+    margin: 0 auto 4rem auto; 
     font-size: 1.1rem;
     font-weight: 500;
     background: var(--glass-bg);
-    display: inline-block;
+    display: table; 
     padding: 8px 20px;
     border-radius: 20px;
-    left: 50%;
-    position: relative;
-    transform: translateX(-50%);
     backdrop-filter: blur(5px);
+    max-width: 90%;
 }
 
-/* About Section */
+/* --- ABOUT SECTION --- */
 .about-container {
     display: flex;
     overflow: hidden;
@@ -432,13 +430,14 @@ body.dark-mode .section h2 {
     border-radius: 20px 5px 20px 5px;
     font-weight: 500;
     font-size: 1rem;
+    min-width: 0; /* Prevents overflow */
 }
 
 .quality-card i {
     color: var(--accent-pink);
 }
 
-/* Gallery Masonry */
+/* --- GALLERY --- */
 .gallery-masonry {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -462,27 +461,26 @@ body.dark-mode .section h2 {
     z-index: 10;
 }
 
-/* --- DESKTOP GRIDS (Fixing the Squish) --- */
+/* --- GRIDS --- */
 .grid {
     display: grid;
-    gap: 2.5rem; /* Generous gap on desktop */
+    gap: 2.5rem; 
 }
 
-/* 3 Columns for Services & Pricing */
 .services-grid, .pricing-grid {
     grid-template-columns: repeat(3, 1fr); 
 }
 
-/* Cards */
+/* --- CARDS (CRITICAL FIX: min-width: 0) --- */
 .card {
-    padding: 2.5rem; /* Spacious padding on desktop */
+    padding: 2.5rem; 
     transition: transform 0.3s, border-color 0.3s;
     position: relative;
     display: flex;
     flex-direction: column;
+    min-width: 0; /* Forces grid items to shrink properly */
 }
 
-/* Floral decorative corner */
 .card::after {
     content: "❀";
     position: absolute;
@@ -518,6 +516,7 @@ body.dark-mode .section h2 {
     border: 2px dashed var(--accent-pink);
     position: relative;
     z-index: 2;
+    flex-shrink: 0; /* Prevents squishing */
 }
 
 .icon-box i {
@@ -536,7 +535,6 @@ body.dark-mode .section h2 {
     font-size: 1rem;
 }
 
-/* Certificate Card */
 .certificate-img {
     width: 100%;
     height: auto;
@@ -546,7 +544,7 @@ body.dark-mode .section h2 {
     object-fit: cover;
 }
 
-/* Pricing Cards */
+/* --- PRICING --- */
 .pricing-card h4 {
     font-size: 1rem;
     letter-spacing: 1.5px;
@@ -619,7 +617,7 @@ body.dark-mode .pricing-card.popular {
     z-index: 10;
 }
 
-/* Digital Services */
+/* --- DIGITAL SERVICES --- */
 .digital-services {
     margin-top: 4rem;
     padding: 3.5rem;
@@ -637,7 +635,7 @@ body.dark-mode .pricing-card.popular {
 
 .digital-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns on desktop */
+    grid-template-columns: repeat(4, 1fr); 
     gap: 1.5rem;
 }
 
@@ -654,6 +652,7 @@ body.dark-mode .pricing-card.popular {
     font-weight: 500;
     gap: 8px;
     transition: transform 0.3s;
+    min-width: 0;
 }
 
 .digital-item:hover {
@@ -677,7 +676,7 @@ body.dark-mode .pricing-card.popular {
     font-weight: 600;
 }
 
-/* --- CLIENT REVIEWS & COMMENT FORM --- */
+/* --- REVIEWS & FORM --- */
 .review-card {
     display: flex;
     flex-direction: column;
@@ -701,6 +700,7 @@ body.dark-mode .pricing-card.popular {
     color: var(--accent-pink);
     font-size: 1.4rem;
     border: 2px dashed var(--accent-pink);
+    flex-shrink: 0;
 }
 
 .review-card h4 {
@@ -726,7 +726,7 @@ body.dark-mode .pricing-card.popular {
 }
 
 .comment-form-container {
-    max-width: 800px; /* Wider form on desktop */
+    max-width: 800px; 
     margin: 5rem auto 0 auto;
     padding: 3rem;
     text-align: center;
@@ -796,7 +796,7 @@ body.dark-mode .pricing-card.popular {
     display: none;
 }
 
-/* TERMS AND CONDITIONS */
+/* --- TERMS --- */
 .terms-section {
     padding: 4rem;
     margin-bottom: 4rem;
@@ -833,7 +833,7 @@ body.dark-mode .pricing-card.popular {
 
 .terms-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 cols on desktop */
+    grid-template-columns: repeat(2, 1fr); 
     gap: 2rem;
 }
 
@@ -845,6 +845,7 @@ body.dark-mode .pricing-card.popular {
     padding: 2rem;
     gap: 1.5rem;
     align-items: flex-start;
+    min-width: 0;
 }
 
 .terms-icon {
@@ -898,7 +899,7 @@ body.dark-mode .pricing-card.popular {
     font-style: italic;
 }
 
-/* STATIC CONTACT */
+/* --- CONTACT --- */
 .contact-section {
     padding-bottom: 6rem;
     display: flex;
@@ -916,7 +917,7 @@ body.dark-mode .pricing-card.popular {
 
 .static-contact-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 cols on desktop */
+    grid-template-columns: repeat(4, 1fr); 
     gap: 2rem;
     width: 100%;
     max-width: 1100px;
@@ -931,6 +932,7 @@ body.dark-mode .pricing-card.popular {
     text-decoration: none;
     transition: all 0.3s ease;
     border-radius: 25px 5px 25px 5px;
+    min-width: 0;
 }
 
 .contact-card:hover {
@@ -950,6 +952,7 @@ body.dark-mode .pricing-card.popular {
     font-size: 1.8rem;
     margin-bottom: 1.5rem;
     border: 2px dashed var(--accent-pink);
+    flex-shrink: 0;
 }
 
 .contact-card h4 {
@@ -961,10 +964,10 @@ body.dark-mode .pricing-card.popular {
 .contact-card p {
     color: var(--text-muted);
     font-size: 0.9rem;
-    word-break: break-all;
+    word-break: break-word; 
 }
 
-/* Footer */
+/* --- FOOTER --- */
 footer {
     text-align: center;
     padding: 4rem 5% 2rem 5%;
@@ -999,9 +1002,8 @@ footer {
     padding-top: 2rem;
 }
 
-/* --- MOBILE & TABLET RESPONSIVENESS --- */
+/* --- TABLET & MOBILE --- */
 @media (max-width: 1024px) {
-    /* Tablet: Drop to 2 columns for services/pricing, 2 for digital/contact */
     .services-grid, .pricing-grid, .terms-grid, .digital-grid, .static-contact-grid {
         grid-template-columns: repeat(2, 1fr); 
         gap: 1.5rem;
@@ -1040,21 +1042,22 @@ footer {
     .btn { padding: 0.8rem 1.5rem; font-size: 0.9rem; }
 
     .section h2 { font-size: 2.2rem; }
+    .section-subtitle { margin-bottom: 2.5rem; font-size: 0.9rem; }
     
     .gallery-masonry {
         grid-template-columns: repeat(2, 1fr);
         grid-auto-rows: 180px;
     }
     
-    /* Keep 2 columns on mobile for that desktop feel */
+    /* Keeps the 2 column layout on mobile */
     .services-grid, .pricing-grid, .terms-grid, .digital-grid, .static-contact-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
     }
 
+    /* Tighter padding for mobile */
     .card { padding: 1.2rem; }
     
-    /* Scale down icons and text slightly on mobile cards */
     .icon-box { width: 45px; height: 45px; margin-bottom: 1rem; }
     .icon-box i { font-size: 1.2rem; }
     .service-card h3, .certificate-card h3 { font-size: 1.1rem; }
