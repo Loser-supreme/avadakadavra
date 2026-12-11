@@ -23,4 +23,26 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // --- Comment Form Submission Logic ---
+    const reviewForm = document.getElementById('review-form');
+    const formMessage = document.getElementById('form-message');
+
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevents the page from reloading
+            
+            // Show the success message
+            formMessage.textContent = "Thank you! Your review has been submitted successfully.";
+            formMessage.style.display = 'block';
+            
+            // Clear the form fields
+            reviewForm.reset();
+
+            // Hide the message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+    }
 });
